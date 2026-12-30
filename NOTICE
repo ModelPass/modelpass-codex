@@ -1,0 +1,25 @@
+modelpass-codex 0.2.0
+Copyright 2026 ModelPass contributors
+SPDX-License-Identifier: Apache-2.0
+
+ModelPass contributions are licensed under the Apache License, Version 2.0.
+The original notices for the incorporated work are reproduced below.
+Reference: https://github.com/suzhe-ai/suzhe-graphite-codex/tree/6835daa4bf273f76b30d744e5ded3d5b5d5e4bb1
+Modified by ModelPass. See CHANGES.md for the scope of changes.
+All names and marks remain with their respective owners. No endorsement is implied.
+
+Upstream NOTICE follows.
+
+suzhe-graphite-codex
+Copyright 2026 Suzhe AI (https://suzhe.ai)
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+The names "Suzhe AI", "苏哲", "苏哲AI", "suzhe.ai" and the Suzhe AI logo are
+brand identifiers of Suzhe AI. They are not licensed under the Apache License
+(see Section 6 of the License). You may say that your work is based on
+suzhe-graphite-codex, but please do not present your product as made or
+endorsed by Suzhe AI.
+
+suzhe-graphite-codex is an independent add-on. It is not affiliated with or
+endorsed by OpenAI, L.L.C., Google LLC, or Anthropic PBC.

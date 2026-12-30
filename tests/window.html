@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ModelPass · codex · 试验窗口</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.6 system-ui,sans-serif;background:var(--mp-canvas,#10141d);color:var(--mp-ink,#eee)}
+#lab{max-width:min(760px,94%);margin:58px auto;padding:15px 30px}
+#lab h1{font-size:27px} #lab p{line-height:1.7} #lab small{color:var(--mp-muted,#afbed2)}
+#lab .talk{margin:36px 0 18px auto;width:fit-content;padding:10px 16px;border-radius:18px;background:#24344d}
+#lab pre{padding:16px 20px;background:var(--mp-code,#1d2532);border-radius:14px;color:var(--mp-plus,#75d3b4)}
+#controls{display:flex;gap:9px;flex-wrap:wrap}#controls button,.controls button{font:inherit;border:1px solid #556781;color:inherit;background:transparent;padding:8px 12px;border-radius:10px;cursor:pointer}
+#report{white-space:pre-wrap;display:block;overflow-wrap:anywhere;margin-top:14px}
+#sampleEditor{min-height:72px;padding:12px;border:1px solid #768392;border-radius:16px}
+#container{min-height:90vh;position:relative}
+.controls{display:flex;gap:14px;align-items:center;margin-top:14px}
+#fixtures{position:fixed;top:0;left:-10000px;width:730px;height:400px;overflow:auto}
+#fixtures :is(p,li){width:80%}
+</style></head>
+<body class="dark">
+<div id="root" data-app-shell-frame><div id="container" data-app-shell-main-pane="true">
+<main id="lab" data-turn-transcript>
+<small>ModelPass / Codex　·　本机试验窗口</small>
+<h1>渲染与用量面板</h1>
+<p>此页使用模拟会话和固定测试数据。点击“载入增强版”后，可以用 Alt + Shift + M 查看面板。</p>
+<div id="controls"><button id="load">载入增强版</button><button id="unload">移除增强版</button><button id="run">测试布局耗时</button></div>
+<output id="report" aria-live="polite"></output>
+<div class="controls" data-sidebar-navigation-root><button aria-label="Usage" id="native">示例用量</button><span data-testid="context-usage-indicator" aria-label="上下文 37%">上下文 37%</span></div>
+<div class="talk " data-user-message-bubble="true">请检查深色模式下的文字对比度。</div>
+<article data-markdown-text-style="assistant-message"><p>代码区用较亮的文字标出新增行，输入区保留清晰的焦点边框。</p><pre>+ color: var(--mp-ink)</pre></article>
+<div data-composer-layout><div class="editor" data-composer-body><div data-composer-input><div id="sampleEditor" contenteditable="true" class="ProseMirror" data-lexical-editor="true" role="textbox" aria-label="本地试写"></div></div></div></div>
+</main></div></div>
+<div id="fixtures"></div>
+<script>
+const byId=id=>document.getElementById(id);
+const before=[Document.prototype.querySelector,Element.prototype.querySelector,Element.prototype.animate,EventTarget.prototype.addEventListener];
+window.restored=()=>[Document.prototype.querySelector,Element.prototype.querySelector,Element.prototype.animate,EventTarget.prototype.addEventListener].every((v,i)=>v===before[i]);
+const report=byId('report');
+byId('native').onclick=()=>{report.textContent='模拟配额 · 剩余 72%';};
+byId('root').__reactContainer$fixture={memoizedProps:{store:{getState:()=>({modelQuotaApi:{queries:{all:{fulfilledTimeStamp:Date.now(),data:{groups:[{displayName:"ModelPass Lab",buckets:[{window:'5h',remaining:{case:'remainingFraction',value:.72}}]}]}}}}})}}};
+byId('lab').__reactFiber$fixture={memoizedProps:{value:{agentStateProvider:{getState:()=>({contextWindowUsage:{estimatedTokensUsed:37000,maxContextTokens:100000},turns:[],trajectorySlice:{stepsInSlice:[]}})}}}};
+byId('load').onclick=()=>{
+ const s=document.createElement('script');s.src='../theme/runtime.js';s.onload=()=>{report.textContent=window.__modelPassSession?'增强版已载入':'加载未完成';s.remove()};
+ s.onerror=()=>{report.textContent='无法加载，请先构建'};document.head.append(s);
+};
+byId('unload').onclick=()=>{window.__modelPassSession?.dispose();report.textContent=window.restored()?'已撤销，关键原型已还原':'请刷新窗口以复原'};
+window.benchmark=()=>{
+ const el=byId('fixtures'),arr=[];
+ let out=0;
+ for(let j=0;j<35;j++){
+  const start=performance.now();
+  const frag=document.createDocumentFragment();
+  for(let i=0;i<180;i++){const n=document.createElement('p');n.textContent='示例段落 / Local rendering test '+i;frag.appendChild(n)}
+  el.replaceChildren(frag);out+=el.scrollHeight;
+  if(j>=5)arr.push(performance.now()-start);
+ }
+ el.replaceChildren();arr.sort((a,b)=>a-b);return {rows:180,runs:arr.length,medianMs:+arr[15].toFixed(2),p95Ms:+arr[28].toFixed(2),layout:out>0};
+};
+byId('run').onclick=()=>{const r=window.benchmark();report.textContent='180 行 × 30 次　中位 '+r.medianMs+' ms　P95 '+r.p95Ms+' ms'};
+</script></body></html>

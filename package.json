@@ -1,0 +1,21 @@
+{
+  "name": "modelpass-codex",
+  "version": "0.2.0",
+  "description": "ModelPass themes for Codex Desktop",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.14"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "build": "node scripts/build.mjs",
+    "start": "node scripts/session.mjs --launch --full",
+    "check": "node scripts/build.mjs --check && node --test tests/*.test.mjs",
+    "start:lite": "node scripts/session.mjs --launch",
+    "bench": "node scripts/bench.mjs",
+    "install-theme": "node scripts/manage.mjs install",
+    "uninstall-theme": "node scripts/manage.mjs remove",
+    "update-theme": "node scripts/manage.mjs update"
+  }
+}

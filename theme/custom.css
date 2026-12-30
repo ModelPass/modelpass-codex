@@ -1,0 +1,247 @@
+/* ModelPass codex 0.2.0. Generated from src/. See LICENSE and NOTICE. */
+html[data-theme="light"] {
+  --mp-canvas: #ffffff;
+  --mp-side: #f5f5f7;
+  --mp-panel: #ffffff;
+  --mp-raised: #eef0f4;
+  --mp-ink: #1d1d1f;
+  --mp-secondary: #414654;
+  --mp-muted: #5b6270;
+  --mp-line: #dfe2e9;
+  --mp-accent: #0066cc;
+  --mp-wash: #e6f1ff;
+  --mp-onAccent: #ffffff;
+  --mp-plus: #047857;
+  --mp-minus: #b42318;
+  --mp-skill: #6941c6;
+  --mp-warn: #8e4b08;
+  --mp-code: #f5f7fa;
+}
+html[data-theme="dark"] {
+  --mp-canvas: #0e0f13;
+  --mp-side: #18191f;
+  --mp-panel: #1c1e26;
+  --mp-raised: #262a34;
+  --mp-ink: #f5f5f7;
+  --mp-secondary: #d2d6e0;
+  --mp-muted: #a9b1c0;
+  --mp-line: #343844;
+  --mp-accent: #60a5fa;
+  --mp-wash: #162c49;
+  --mp-onAccent: #0e0f13;
+  --mp-plus: #5fdbac;
+  --mp-minus: #ff918c;
+  --mp-skill: #c5a5ff;
+  --mp-warn: #f6bf60;
+  --mp-code: #171b23;
+}
+/* ModelPass rewrite. Host mappings and selectors adapted from suzhe-graphite-codex 6.1.4 under Apache-2.0. See NOTICE. */
+html:is([data-theme='light'], [data-theme='dark']) {
+  --mp-ui:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI Variable', 'PingFang SC', 'Microsoft YaHei UI',
+    sans-serif;
+  --mp-mono: 'Cascadia Mono', ui-monospace, Menlo, Consolas, monospace;
+  --font-sans: var(--mp-ui) !important;
+  --font-mono: var(--mp-mono) !important;
+  --app-color-background-surface: var(--mp-canvas) !important;
+  --app-color-background-primary: var(--mp-canvas) !important;
+  --color-surface: var(--mp-canvas) !important;
+  --color-background-surface: var(--mp-canvas) !important;
+  --color-token-bg-primary: var(--mp-canvas) !important;
+  --wb-surface-primary: var(--mp-canvas) !important;
+  --color-codex-terminal-background: var(--mp-canvas) !important;
+  --app-color-background-surface-under: var(--mp-side) !important;
+  --color-surface-secondary: var(--mp-side) !important;
+  --color-token-side-bar-background: var(--mp-side) !important;
+  --wb-surface-secondary: var(--mp-side) !important;
+  --app-color-background-elevated-primary: var(--mp-panel) !important;
+  --app-color-background-elevated-primary-opaque: var(--mp-panel) !important;
+  --app-color-background-application-menu: var(--mp-panel) !important;
+  --color-surface-elevated: var(--mp-panel) !important;
+  --color-token-dropdown-background: var(--mp-panel) !important;
+  --color-background-panel: var(--mp-panel) !important;
+  --app-color-background-elevated-secondary: var(--mp-raised) !important;
+  --app-color-background-control: var(--mp-raised) !important;
+  --color-surface-tertiary: var(--mp-raised) !important;
+  --color-background-surface-elevated-secondary: var(--mp-raised) !important;
+  --app-color-foreground: var(--mp-ink) !important;
+  --app-color-text-foreground: var(--mp-ink) !important;
+  --color-foreground: var(--mp-ink) !important;
+  --color-text: var(--mp-ink) !important;
+  --color-text-prose: var(--mp-ink) !important;
+  --color-text-primary: var(--mp-ink) !important;
+  --color-text-user-message: var(--mp-ink) !important;
+  --color-token-text-primary: var(--mp-ink) !important;
+  --color-codex-terminal-foreground: var(--mp-ink) !important;
+  --wb-text-primary: var(--mp-ink) !important;
+  --app-color-text-foreground-secondary: var(--mp-secondary) !important;
+  --color-text-secondary: var(--mp-secondary) !important;
+  --wb-text-secondary: var(--mp-secondary) !important;
+  --color-text-tertiary: var(--mp-muted) !important;
+  --wb-text-tertiary: var(--mp-muted) !important;
+  --app-color-text-accent: var(--mp-accent) !important;
+  --app-color-icon-accent: var(--mp-accent) !important;
+  --app-color-border-focus: var(--mp-accent) !important;
+  --color-unread: var(--mp-accent) !important;
+  --app-color-border: var(--mp-line) !important;
+  --app-color-border-light: var(--mp-line) !important;
+  --color-border: var(--mp-line) !important;
+  --color-token-border: var(--mp-line) !important;
+  --wb-border: var(--mp-line) !important;
+  --color-background-user-message: var(--mp-wash) !important;
+  --color-text-chat-accent-purple: var(--mp-skill) !important;
+  --color-background-execution-output: var(--mp-code) !important;
+}
+html:is([data-theme='light'], [data-theme='dark']) [data-app-shell-frame] {
+  color: var(--mp-ink);
+  font-family: var(--mp-ui);
+}
+html:is([data-theme='light'], [data-theme='dark']) [data-app-shell-titlebar='true'] {
+  color: var(--mp-ink) !important;
+  box-shadow: inset 0 -1px var(--mp-line);
+}
+html:is([data-theme='light'], [data-theme='dark']) [data-sidebar-navigation-root] {
+  background-color: var(--mp-side) !important;
+  color: var(--mp-secondary) !important;
+  font-family: var(--mp-ui);
+}
+html:is([data-theme='light'], [data-theme='dark'])
+  [data-sidebar-navigation-root]
+  :is(button, a, [role='treeitem']):hover {
+  background-color: var(--mp-raised) !important;
+}
+html:is([data-theme='light'], [data-theme='dark'])
+  [data-sidebar-navigation-root]
+  :is([aria-current='page'], [aria-current='true'], [aria-selected='true']) {
+  background-color: var(--mp-wash) !important;
+  color: var(--mp-accent) !important;
+  border-radius: 9px;
+  box-shadow: inset 3px 0 var(--mp-accent);
+}
+html:is([data-theme='light'], [data-theme='dark']) [data-user-message-bubble='true'] {
+  background-color: var(--mp-wash) !important;
+  color: var(--mp-ink) !important;
+  border-radius: 18px 18px 6px 18px !important;
+  overflow-wrap: anywhere;
+}
+html:is([data-theme='light'], [data-theme='dark'])
+  :is(
+    [data-markdown-text-style='assistant-message'],
+    [data-local-conversation-final-assistant],
+    [data-turn-response='answer']
+  ) {
+  font-family: var(--mp-ui) !important;
+  color: var(--mp-ink) !important;
+  line-height: 1.72;
+}
+html:is([data-theme='light'], [data-theme='dark'])
+  :is(
+    [data-markdown-text-style='assistant-message'],
+    [data-local-conversation-final-assistant],
+    [data-turn-response='answer']
+  )
+  :is(p, li) {
+  line-height: 1.72;
+  overflow-wrap: anywhere;
+}
+html:is([data-theme='light'], [data-theme='dark'])
+  :is(
+    [data-markdown-text-style='assistant-message'],
+    [data-local-conversation-final-assistant],
+    [data-turn-response='answer']
+  )
+  a {
+  color: var(--mp-accent) !important;
+  text-underline-offset: 0.2em;
+}
+html:is([data-theme='light'], [data-theme='dark'])
+  :is(
+    [data-markdown-text-style='assistant-message'],
+    [data-local-conversation-final-assistant],
+    [data-turn-response='answer']
+  )
+  blockquote {
+  border-inline-start: 3px solid var(--mp-accent);
+  padding-inline-start: 1em;
+  color: var(--mp-secondary);
+}
+html:is([data-theme='light'], [data-theme='dark'])
+  :is(
+    [data-markdown-text-style='assistant-message'],
+    [data-local-conversation-final-assistant],
+    [data-turn-response='answer']
+  )
+  :is(pre, code) {
+  font-family: var(--mp-mono) !important;
+}
+html:is([data-theme='light'], [data-theme='dark'])
+  :is(
+    [data-markdown-text-style='assistant-message'],
+    [data-local-conversation-final-assistant],
+    [data-turn-response='answer']
+  )
+  pre {
+  background-color: var(--mp-code) !important;
+  border-radius: 12px;
+  box-shadow: inset 0 0 0 1px var(--mp-line);
+  line-height: 1.6;
+}
+html:is([data-theme='light'], [data-theme='dark'])
+  :is(
+    [data-markdown-text-style='assistant-message'],
+    [data-local-conversation-final-assistant],
+    [data-turn-response='answer']
+  )
+  :is(p, li, td)
+  > code {
+  color: var(--mp-skill) !important;
+  border-radius: 5px;
+  padding: 0.08em 0.33em;
+  background-color: var(--mp-code) !important;
+}
+html:is([data-theme='light'], [data-theme='dark'])
+  :is(
+    [data-markdown-text-style='assistant-message'],
+    [data-local-conversation-final-assistant],
+    [data-turn-response='answer']
+  )
+  :is(th, td) {
+  border-color: var(--mp-line);
+  font-variant-numeric: tabular-nums;
+}
+html:is([data-theme='light'], [data-theme='dark']) [data-composer-layout] {
+  --composer-border-radius: 18px !important;
+  --composer-layout-surface-background: var(--mp-panel) !important;
+  --composer-layout-surface-fill: var(--mp-panel) !important;
+  --composer-layout-surface-backdrop-filter: none !important;
+  background-color: var(--mp-panel) !important;
+  color: var(--mp-ink) !important;
+  border-radius: 18px !important;
+  box-shadow:
+    0 0 0 1px var(--mp-line),
+    0 5px 16px #0310240a !important;
+}
+html:is([data-theme='light'], [data-theme='dark']) [data-composer-layout]:focus-within {
+  box-shadow:
+    0 0 0 1px var(--mp-accent),
+    0 0 0 4px var(--mp-wash) !important;
+}
+html:is([data-theme='light'], [data-theme='dark']) [data-composer-layout] [contenteditable='true'] {
+  caret-color: var(--mp-accent);
+  font-family: var(--mp-ui);
+}
+html:is([data-theme='light'], [data-theme='dark'])
+  [data-app-shell-frame]
+  :is(button, a):focus-visible {
+  outline: 2px solid var(--mp-accent) !important;
+  outline-offset: 2px;
+}
+html:is([data-theme='light'], [data-theme='dark']) [data-app-shell-frame] ::selection {
+  color: var(--mp-onAccent);
+  background: var(--mp-accent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:is([data-theme='light'], [data-theme='dark']) [data-composer-layout] {
+    transition: box-shadow 0.14s ease-out;
+  }
+}

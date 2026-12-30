@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ModelPass · Codex 主题预览</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:var(--mp-ink);font:15px/1.6 "Segoe UI","PingFang SC","Microsoft YaHei UI",sans-serif;background:var(--mp-canvas)}
+button,textarea{color:inherit;font:inherit}button{background:transparent;border:0;cursor:pointer}
+button:focus-visible,summary:focus-visible{outline:2px solid var(--mp-accent);outline-offset:3px}
+.wrapper{width:min(1140px,93%);margin:auto;padding:26px 0}
+header,footer,.bar,.foot,.tools,.meta,.tools button{display:flex;align-items:center;gap:12px}
+header,footer,.bar,.foot{justify-content:space-between;flex-wrap:wrap}
+header{margin-bottom:23px}
+h1{margin:0;font:650 clamp(21px,3vw,29px)/1.2 "Segoe UI",sans-serif;letter-spacing:-.04em}
+h1 span{font-weight:400;color:var(--mp-muted)}
+.tools{flex-wrap:wrap;gap:8px}
+.tools button{border-radius:9px;min-height:38px;padding:7px 15px;border:1px solid var(--mp-line);font-size:14px;font-weight:500}
+.tools .copy{background:var(--mp-ink);color:var(--mp-canvas);border:0}
+.switch{display:flex;background:var(--mp-side);padding:3px;border-radius:12px}
+.switch button{min-height:32px;color:var(--mp-muted);padding:5px 15px;border:0}
+.switch button[aria-pressed=true]{color:var(--mp-ink);background:var(--mp-panel);box-shadow:0 1px 4px #00163820}
+.shell{display:grid;grid-template-columns:224px minmax(0,1fr);border-radius:20px;border:1px solid var(--mp-line);overflow:hidden;min-height:490px;background:var(--mp-canvas);box-shadow:0 12px 34px -18px #0c21452a}
+aside{padding:19px 12px;display:flex;flex-direction:column;border-right:1px solid var(--mp-line)}
+.brand{display:flex;align-items:center;gap:9px;font:600 18px "Segoe UI",sans-serif;letter-spacing:-.025em;margin:3px 10px 36px;color:var(--mp-ink)}
+.brand svg{width:24px;height:24px;color:var(--mp-accent)}
+.small{font-size:13px;color:var(--mp-muted)}
+aside .small{margin:0 10px 8px;font-weight:550}
+nav button{display:flex;align-items:center;gap:10px;min-height:40px;width:100%;border-radius:9px;padding:9px 12px;text-align:left;font-size:14px;margin-bottom:3px}
+nav button:before{content:"";width:11px;height:9px;border:1.4px solid currentColor;border-radius:4px 4px 4px 1px;flex:none}
+.profile{margin:auto 10px 0;display:flex;gap:10px;align-items:center;font-weight:500}
+.profile b{font-size:12px;background:var(--mp-raised);padding:6px;border-radius:50%}
+main{min-width:0;display:flex;flex-direction:column}
+.bar{padding:17px 24px;font-size:14px;font-weight:600}
+.conversation{width:min(670px,89%);margin:auto;display:flex;flex-direction:column;flex:1;padding:32px 0 22px;gap:20px}
+.me{align-self:flex-end;padding:11px 18px;max-width:90%}
+article p{margin:0 0 13px}
+pre{font-size:14px;margin:0;overflow:auto;padding:13px 18px}
+pre span{display:block}.add{color:var(--mp-plus)}.del{color:var(--mp-minus)}
+.meta{margin-top:13px;gap:7px;font-size:13px;color:var(--mp-muted)}
+.ok{color:var(--mp-plus);font-weight:bold}
+.input{margin-top:auto;padding:15px 17px}
+.input textarea{background:none;resize:vertical;width:100%;border:0;outline:none;min-height:36px;padding:0;line-height:1.5;display:block}
+.input textarea::placeholder{color:var(--mp-muted)}
+.foot{font-size:13px;margin-top:5px;font-weight:500;color:var(--mp-muted)}
+.foot button{font-size:13px;color:var(--mp-accent)}
+footer{margin-top:18px}.swatches{display:flex;gap:5px;align-items:center}
+.swatches i{width:17px;height:17px;border:1px solid var(--mp-line);border-radius:50%}
+details{margin-top:14px;max-width:740px;font-size:14px;color:var(--mp-muted)}
+summary{cursor:pointer;color:var(--mp-ink);width:fit-content}
+#raw{width:100%;font:13px/1.45 var(--mp-mono);background:var(--mp-side);padding:8px;border-radius:8px;border:1px solid var(--mp-line)}
+#status{color:var(--mp-accent)}
+@media(max-width:740px){
+ .wrapper{width:92%;padding:17px 0}header{margin-bottom:14px}
+ .shell{grid-template-columns:1fr;min-height:0}.profile,.brand,aside .small,.bar{display:none}
+ aside{padding:9px;border:0}nav{display:flex;overflow:auto}nav button{width:auto;font-size:13px;white-space:nowrap;padding:7px 10px;min-height:32px;margin:0}nav button:before{display:none}
+ .conversation{padding:20px 0;width:91%;gap:16px;font-size:14px}pre{padding:12px;font-size:12px}.me{max-width:100%}
+ .tools button{font-size:13px;padding:6px 11px}.swatches{display:none}.foot{gap:5px}
+}
+</style>
+<style>/* ModelPass codex 0.2.0. Generated from src/. See LICENSE and NOTICE. */
+html[data-theme="light"] {
+  --mp-canvas: #ffffff;
+  --mp-side: #f5f5f7;
+  --mp-panel: #ffffff;
+  --mp-raised: #eef0f4;
+  --mp-ink: #1d1d1f;
+  --mp-secondary: #414654;
+  --mp-muted: #5b6270;
+  --mp-line: #dfe2e9;
+  --mp-accent: #0066cc;
+  --mp-wash: #e6f1ff;
+  --mp-onAccent: #ffffff;
+  --mp-plus: #047857;
+  --mp-minus: #b42318;
+  --mp-skill: #6941c6;
+  --mp-warn: #8e4b08;
+  --mp-code: #f5f7fa;
+}
+html[data-theme="dark"] {
+  --mp-canvas: #0e0f13;
+  --mp-side: #18191f;
+  --mp-panel: #1c1e26;
+  --mp-raised: #262a34;
+  --mp-ink: #f5f5f7;
+  --mp-secondary: #d2d6e0;
+  --mp-muted: #a9b1c0;
+  --mp-line: #343844;
+  --mp-accent: #60a5fa;
+  --mp-wash: #162c49;
+  --mp-onAccent: #0e0f13;
+  --mp-plus: #5fdbac;
+  --mp-minus: #ff918c;
+  --mp-skill: #c5a5ff;
+  --mp-warn: #f6bf60;
+  --mp-code: #171b23;
+}
+/* ModelPass rewrite. Host mappings and selectors adapted from suzhe-graphite-codex 6.1.4 under Apache-2.0. See NOTICE. */
+html:is([data-theme='light'], [data-theme='dark']) {
+  --mp-ui:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI Variable', 'PingFang SC', 'Microsoft YaHei UI',
+    sans-serif;
+  --mp-mono: 'Cascadia Mono', ui-monospace, Menlo, Consolas, monospace;
+  --font-sans: var(--mp-ui) !important;
+  --font-mono: var(--mp-mono) !important;
+  --app-color-background-surface: var(--mp-canvas) !important;
+  --app-color-background-primary: var(--mp-canvas) !important;
+  --color-surface: var(--mp-canvas) !important;
+  --color-background-surface: var(--mp-canvas) !important;
+  --color-token-bg-primary: var(--mp-canvas) !important;
+  --wb-surface-primary: var(--mp-canvas) !important;
+  --color-codex-terminal-background: var(--mp-canvas) !important;
+  --app-color-background-surface-under: var(--mp-side) !important;
+  --color-surface-secondary: var(--mp-side) !important;
+  --color-token-side-bar-background: var(--mp-side) !important;
+  --wb-surface-secondary: var(--mp-side) !important;
+  --app-color-background-elevated-primary: var(--mp-panel) !important;
+  --app-color-background-elevated-primary-opaque: var(--mp-panel) !important;
+  --app-color-background-application-menu: var(--mp-panel) !important;
+  --color-surface-elevated: var(--mp-panel) !important;
+  --color-token-dropdown-background: var(--mp-panel) !important;
+  --color-background-panel: var(--mp-panel) !important;
+  --app-color-background-elevated-secondary: var(--mp-raised) !important;
+  --app-color-background-control: var(--mp-raised) !important;
+  --color-surface-tertiary: var(--mp-raised) !important;
+  --color-background-surface-elevated-secondary: var(--mp-raised) !important;
+  --app-color-foreground: var(--mp-ink) !important;
+  --app-color-text-foreground: var(--mp-ink) !important;
+  --color-foreground: var(--mp-ink) !important;
+  --color-text: var(--mp-ink) !important;
+  --color-text-prose: var(--mp-ink) !important;
+  --color-text-primary: var(--mp-ink) !important;
+  --color-text-user-message: var(--mp-ink) !important;
+  --color-token-text-primary: var(--mp-ink) !important;
+  --color-codex-terminal-foreground: var(--mp-ink) !important;
+  --wb-text-primary: var(--mp-ink) !important;
+  --app-color-text-foreground-secondary: var(--mp-secondary) !important;
+  --color-text-secondary: var(--mp-secondary) !important;
+  --wb-text-secondary: var(--mp-secondary) !important;
+  --color-text-tertiary: var(--mp-muted) !important;
+  --wb-text-tertiary: var(--mp-muted) !important;
+  --app-color-text-accent: var(--mp-accent) !important;
+  --app-color-icon-accent: var(--mp-accent) !important;
+  --app-color-border-focus: var(--mp-accent) !important;
+  --color-unread: var(--mp-accent) !important;
+  --app-color-border: var(--mp-line) !important;
+  --app-color-border-light: var(--mp-line) !important;
+  --color-border: var(--mp-line) !important;
+  --color-token-border: var(--mp-line) !important;
+  --wb-border: var(--mp-line) !important;
+  --color-background-user-message: var(--mp-wash) !important;
+  --color-text-chat-accent-purple: var(--mp-skill) !important;
+  --color-background-execution-output: var(--mp-code) !important;
+}
+html:is([data-theme='light'], [data-theme='dark']) [data-app-shell-frame] {
+  color: var(--mp-ink);
+  font-family: var(--mp-ui);
+}
+html:is([data-theme='light'], [data-theme='dark']) [data-app-shell-titlebar='true'] {
+  color: var(--mp-ink) !important;
+  box-shadow: inset 0 -1px var(--mp-line);
+}
+html:is([data-theme='light'], [data-theme='dark']) [data-sidebar-navigation-root] {
+  background-color: var(--mp-side) !important;
+  color: var(--mp-secondary) !important;
+  font-family: var(--mp-ui);
+}
+html:is([data-theme='light'], [data-theme='dark'])
+  [data-sidebar-navigation-root]
+  :is(button, a, [role='treeitem']):hover {
+  background-color: var(--mp-raised) !important;
+}
+html:is([data-theme='light'], [data-theme='dark'])
+  [data-sidebar-navigation-root]
+  :is([aria-current='page'], [aria-current='true'], [aria-selected='true']) {
+  background-color: var(--mp-wash) !important;
+  color: var(--mp-accent) !important;
+  border-radius: 9px;
+  box-shadow: inset 3px 0 var(--mp-accent);
+}
+html:is([data-theme='light'], [data-theme='dark']) [data-user-message-bubble='true'] {
+  background-color: var(--mp-wash) !important;
+  color: var(--mp-ink) !important;
+  border-radius: 18px 18px 6px 18px !important;
+  overflow-wrap: anywhere;
+}
+html:is([data-theme='light'], [data-theme='dark'])
+  :is(
+    [data-markdown-text-style='assistant-message'],
+    [data-local-conversation-final-assistant],
+    [data-turn-response='answer']
+  ) {
+  font-family: var(--mp-ui) !important;
+  color: var(--mp-ink) !important;
+  line-height: 1.72;
+}
+html:is([data-theme='light'], [data-theme='dark'])
+  :is(
+    [data-markdown-text-style='assistant-message'],
+    [data-local-conversation-final-assistant],
+    [data-turn-response='answer']
+  )
+  :is(p, li) {
+  line-height: 1.72;
+  overflow-wrap: anywhere;
+}
+html:is([data-theme='light'], [data-theme='dark'])
+  :is(
+    [data-markdown-text-style='assistant-message'],
+    [data-local-conversation-final-assistant],
+    [data-turn-response='answer']
+  )
+  a {
+  color: var(--mp-accent) !important;
+  text-underline-offset: 0.2em;
+}
+html:is([data-theme='light'], [data-theme='dark'])
+  :is(
+    [data-markdown-text-style='assistant-message'],
+    [data-local-conversation-final-assistant],
+    [data-turn-response='answer']
+  )
+  blockquote {
+  border-inline-start: 3px solid var(--mp-accent);
+  padding-inline-start: 1em;
+  color: var(--mp-secondary);
+}
+html:is([data-theme='light'], [data-theme='dark'])
+  :is(
+    [data-markdown-text-style='assistant-message'],
+    [data-local-conversation-final-assistant],
+    [data-turn-response='answer']
+  )
+  :is(pre, code) {
+  font-family: var(--mp-mono) !important;
+}
+html:is([data-theme='light'], [data-theme='dark'])
+  :is(
+    [data-markdown-text-style='assistant-message'],
+    [data-local-conversation-final-assistant],
+    [data-turn-response='answer']
+  )
+  pre {
+  background-color: var(--mp-code) !important;
+  border-radius: 12px;
+  box-shadow: inset 0 0 0 1px var(--mp-line);
+  line-height: 1.6;
+}
+html:is([data-theme='light'], [data-theme='dark'])
+  :is(
+    [data-markdown-text-style='assistant-message'],
+    [data-local-conversation-final-assistant],
+    [data-turn-response='answer']
+  )
+  :is(p, li, td)
+  > code {
+  color: var(--mp-skill) !important;
+  border-radius: 5px;
+  padding: 0.08em 0.33em;
+  background-color: var(--mp-code) !important;
+}
+html:is([data-theme='light'], [data-theme='dark'])
+  :is(
+    [data-markdown-text-style='assistant-message'],
+    [data-local-conversation-final-assistant],
+    [data-turn-response='answer']
+  )
+  :is(th, td) {
+  border-color: var(--mp-line);
+  font-variant-numeric: tabular-nums;
+}
+html:is([data-theme='light'], [data-theme='dark']) [data-composer-layout] {
+  --composer-border-radius: 18px !important;
+  --composer-layout-surface-background: var(--mp-panel) !important;
+  --composer-layout-surface-fill: var(--mp-panel) !important;
+  --composer-layout-surface-backdrop-filter: none !important;
+  background-color: var(--mp-panel) !important;
+  color: var(--mp-ink) !important;
+  border-radius: 18px !important;
+  box-shadow:
+    0 0 0 1px var(--mp-line),
+    0 5px 16px #0310240a !important;
+}
+html:is([data-theme='light'], [data-theme='dark']) [data-composer-layout]:focus-within {
+  box-shadow:
+    0 0 0 1px var(--mp-accent),
+    0 0 0 4px var(--mp-wash) !important;
+}
+html:is([data-theme='light'], [data-theme='dark']) [data-composer-layout] [contenteditable='true'] {
+  caret-color: var(--mp-accent);
+  font-family: var(--mp-ui);
+}
+html:is([data-theme='light'], [data-theme='dark'])
+  [data-app-shell-frame]
+  :is(button, a):focus-visible {
+  outline: 2px solid var(--mp-accent) !important;
+  outline-offset: 2px;
+}
+html:is([data-theme='light'], [data-theme='dark']) [data-app-shell-frame] ::selection {
+  color: var(--mp-onAccent);
+  background: var(--mp-accent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:is([data-theme='light'], [data-theme='dark']) [data-composer-layout] {
+    transition: box-shadow 0.14s ease-out;
+  }
+}
+</style></head>
+<body class="dark">
+<div class="wrapper">
+<header><h1>ModelPass <span>/ Codex</span></h1>
+<div class="tools"><div role="group" aria-label="配色" class="switch"><button id="light">浅色</button><button id="dark">深色</button></div>
+<button class="copy" id="copy">复制导入码</button></div></header>
+<div class="shell " data-app-shell-frame>
+<aside data-sidebar-navigation-root>
+<div class="brand"><svg aria-hidden="true" viewBox="0 0 30 24" fill="currentColor"><path d="M0 23 7 1l8 13 8-13 7 22h-6l-3-10-6 10-6-10-3 10Z"/></svg>Codex</div>
+<span class="small">最近的对话</span><nav aria-label="示例对话">
+<button>订单页改版</button><button>整理配色</button><button>移动端布局</button></nav>
+<div class="profile"><b>MP</b> ModelPass</div></aside>
+<main><div class="bar" data-app-shell-titlebar="true"><span id="heading"></span><span class="small">modelpass-ui</span></div>
+<div class="conversation" data-turn-transcript>
+<div class="me " data-user-message-bubble="true"></div>
+<article data-markdown-text-style="assistant-message">
+<p id="message"></p><pre><span class="del"></span><span class="add"></span></pre>
+<div class="meta"><span class="ok">✓</span><span id="change"></span></div>
+</article>
+<div class="input " data-composer-layout>
+<textarea id="editor" aria-label="试写区" rows="2" placeholder="试试中文和 English 排版…"></textarea>
+<div class="foot"><span>Codex · 本地试写</span><button id="reset">清空输入</button></div>
+</div></div></main></div>
+<footer class="small"><span>模拟窗口，输入不会发送或保存。</span><span id="status" role="status"></span><span class="swatches" aria-label="主题颜色"></span></footer>
+<details><summary>增强版功能</summary><p>运行 Launch.cmd 可加载全局界面补丁。用 Alt + Shift + M 打开 ModelPass 窗口概览。离线演示请打开项目中的 tests/window.html，点击「载入增强版」。</p></details>
+<details id="instructions"><summary>导入 Codex 和查看导入码</summary>
+<p>先在「设置 → 外观」复制原主题留存。切换本页配色，复制下方整行，粘贴到对应「浅色主题」或「深色主题」的导入框。原生导入只设置配色等参数，布局细节需选用样式启动器。</p>
+<textarea id="raw" rows="5" readonly aria-label="Codex 主题字符串"></textarea>
+</details></div>
+<script>
+const byId=id=>document.getElementById(id);
+const threads=[
+  ['把实付金额放到订单按钮上。','确认前就能看到实际扣款金额，切换周期时按钮会同步更新。','继续','确认并支付 ¥360','checkout.tsx'],
+  ['让两个主题里的链接更容易辨认。','调整了链接颜色。浅色背景使用深蓝，深色背景使用亮蓝，正文沿用原来的颜色。','color: inherit','color: var(--mp-accent)','tokens.css'],
+  ['小屏上不要挤掉订单号。','把固定宽度改为弹性列。窄屏下订单号可以换行，金额和操作仍然可见。','grid-template-columns: 480px auto','grid-template-columns: minmax(0, 1fr) auto','orders.css']
+];
+const qs=s=>document.querySelector(s);
+const tabs=[...document.querySelectorAll('nav button')];
+function choose(i){
+  tabs.forEach((b,j)=>b.setAttribute('aria-current',j===i?'page':'false'));
+  const [ask,answer,old,now,file]=threads[i];
+  byId('heading').textContent=tabs[i].textContent;
+  qs('.me').textContent=ask;byId('message').textContent=answer;
+  qs('.del').textContent='−  '+old;qs('.add').textContent='+  '+now;
+  byId('change').textContent=file+'   ·   +1  −1';
+}
+tabs.forEach((b,i)=>b.onclick=()=>choose(i)); choose(0);
+byId('reset').onclick=()=>{byId('editor').value='';byId('editor').focus()};
+const payloads={"light":"codex-theme-v1:{\"codeThemeId\":\"one\",\"theme\":{\"accent\":\"#0066cc\",\"contrast\":48,\"fonts\":{\"code\":null,\"ui\":null},\"ink\":\"#1d1d1f\",\"opaqueWindows\":true,\"semanticColors\":{\"diffAdded\":\"#047857\",\"diffRemoved\":\"#b42318\",\"skill\":\"#6941c6\"},\"surface\":\"#ffffff\"},\"variant\":\"light\"}","dark":"codex-theme-v1:{\"codeThemeId\":\"one\",\"theme\":{\"accent\":\"#60a5fa\",\"contrast\":62,\"fonts\":{\"code\":null,\"ui\":null},\"ink\":\"#f5f5f7\",\"opaqueWindows\":true,\"semanticColors\":{\"diffAdded\":\"#5fdbac\",\"diffRemoved\":\"#ff918c\",\"skill\":\"#c5a5ff\"},\"surface\":\"#0e0f13\"},\"variant\":\"dark\"}"};
+function mode(value){
+  document.documentElement.dataset.theme=value;
+  document.body.classList.toggle('dark',value==='dark');
+  for(const name of ['light','dark'])byId(name).setAttribute('aria-pressed',name===value);
+  byId('status').textContent='';
+  byId('raw').value=payloads[value];
+  byId('copy').textContent=value==='dark'?'复制深色导入码':'复制浅色导入码';
+}
+for(const name of ['light','dark'])byId(name).onclick=()=>mode(name);
+for(const key of ['canvas','side','raised','muted','accent','plus','minus']){
+  const swatch=document.createElement('i');
+  swatch.style.background='var(--mp-'+key+')';qs('.swatches').append(swatch);
+}
+mode(document.documentElement.dataset.theme);
+byId('copy').onclick=async()=>{
+  try{await navigator.clipboard.writeText(byId('raw').value);byId('status').textContent='已复制，请在设置 → 外观导入'}
+  catch{byId('instructions').open=true;byId('raw').select();byId('status').textContent='已选中导入码，请手动复制'}
+};
+</script></body></html>
